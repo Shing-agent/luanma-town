@@ -4793,13 +4793,13 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
     // ===== 放技能 =====
     function fire(trig, cells, v) {
       if (S.over) return;
+      if (trig === 'row' || trig === 'col' || trig === 'box') S.count[trig]++;
+      if (trig === 'cell') S.count.cell++;
+      const list = Object.keys(S.skills).filter(k => S.skills[k] > 0 && SKILLS[k].trig === trig);
+      if (!list.length) return;
       S.heroAtk = 0.25;
       if (trig !== 'cell' && trig !== 'five') S.heroRaise = 0.6;   // 12/2 平板：放技能時把平板舉高
       if (cells && cells.length) fx('ping', trig === 'cell' ? cells.slice(-1) : cells, trig === 'cell' ? '#57e389' : '#ffd84d');
-      if (trig === 'row' || trig === 'col' || trig === 'box') S.count[trig]++;
-      if (trig === 'cell') S.count.cell++;
-      const list = Object.keys(S.skills).filter(k => SKILLS[k].trig === trig);
-      if (!list.length) return;
       if (trig !== 'cell' && trig !== 'five') banner(TRIG[trig] + '・' + list.map(sname).join('＋') + '！', SKILLS[list[0]].color);
       list.forEach((k, n) => later(n * 0.12, () => cast(k, S.skills[k], cells, v)));
     }
