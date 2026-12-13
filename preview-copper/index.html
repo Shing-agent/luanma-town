@@ -549,6 +549,8 @@ body {
 #screen-start .sheet .opts .px { justify-content: center; padding: 6px 4px; }
 .sheet .st { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 14px; }
 .sheet .st div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 2px dotted #c8b084; padding: 4px 0; } .sheet .st .up { color: #1c6a5a; font-weight: 700; }
+#screen-start .sheet .px.main.poor { opacity: .5; filter: grayscale(.6); }
+.sheet .bn .short { color: #b0402c; font-weight: 700; }
 .sheet .bn { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px dotted #c8b084; padding: 6px 0; font-size: 14px; line-height: 1.5; } .sheet .bn .px { flex: none; }
 /* 亂碼之王回小鎮（E1）：對話框在最下面，不蓋暗，才看得到牠 */
 .king-say { position: absolute; left: 14px; right: 14px; bottom: max(14px, calc(env(safe-area-inset-bottom) + 6px)); min-height: 116px; display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; background: var(--panel); color: #fff; font: inherit; border: 0; box-shadow: 0 -4px #5a8fb8, 0 4px #5a8fb8, -4px 0 #5a8fb8, 4px 0 #5a8fb8; cursor: pointer; z-index: 6; }
@@ -816,6 +818,22 @@ body:has(#screen-start.active) .sp-box { max-width: 452px; }
 .title-screen .px:focus-visible { outline: 3px solid #7fe9ff; outline-offset: 4px; }
 /* 12/4 英文版：英文不用平均分行（會擠成很窄的好幾行），照一般排版 */
 html[lang="en"] .sp-text span, html[lang="en"] .king-say .tx span { display: inline; text-wrap: pretty; }
+
+/* 12/13 煦恩：設定頁改成跟遊戲一致——夜色小鎮底、標題同開始畫面、米色紙面板＋木頭像素按鈕 */
+#screen-settings { --ink: #1c1418; --wood: #6a4632; --wood2: #8a5f42; --paper: #f4e6c4; }
+#screen-settings.active { min-height: 100vh; min-height: 100dvh; padding: 18px 16px 28px; box-sizing: border-box; background: linear-gradient(#0d0f1a, #241a34 55%, #3a2630); }
+#screen-settings .game-name { color: var(--gold); font-size: 26px; font-weight: 900; letter-spacing: 3px; text-shadow: 2px 2px 0 #6a2a6a, 4px 4px 0 #000; margin: 6px 0 12px; }
+#screen-settings .game-name small { color: #7fe9ff; text-shadow: 2px 2px 0 #000; }
+#screen-settings .sub-title { color: #fff; font-weight: 900; text-shadow: 2px 2px 0 #000; }
+#screen-settings .set-paper { background: var(--paper); color: #3a2618; padding: 16px 14px; margin: 4px 4px 0; box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink), inset 0 4px #fff6dc, inset 0 -4px #d8c49a; }
+#screen-settings .btn { border-radius: 0; color: #fff; font-weight: 800; text-shadow: 2px 2px 0 #000; background: var(--wood); box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink), inset 0 4px var(--wood2), inset 0 -4px #4a3022; }
+#screen-settings .btn:active { transform: translateY(2px); }
+#screen-settings .sub-back { padding: 8px 12px; font-size: 14px; }
+#screen-settings .set-row { gap: 14px; margin: 4px 4px 14px; }
+#screen-settings .set-list { gap: 14px; margin: 14px 4px 4px; }
+#screen-settings .save-note { color: #6a5040; margin: 4px 2px 0; line-height: 1.6; }
+#screen-settings .btn-reset { background: #a8382c; box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink), inset 0 4px #d0604c, inset 0 -4px #6e2018; }
+#screen-settings [id^="btn-test"] { background: #4a4258; font-size: 14px; box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink), inset 0 4px #6a6080, inset 0 -4px #302a3c; }
 </style>
   <style>/* 波次模式戰鬥畫面（2026-11-19 從 樣本/波次模式樣本三.html 搬來）：甲・夕陽地城——直角、粗黑邊、硬陰影、等寬粗體字。
    只套在 #screen-wave 和它自己的浮層，class 都加 wv- 前綴，不影響主畫面、小鎮、開場（美術統一是之後的階段）。 */
@@ -1043,6 +1061,7 @@ body.wv-on { background: #1e1418; }
         <h2 class="sub-title" data-i18n="settings.title"></h2>
         <span></span>
       </div>
+      <div class="set-paper">
       <div class="set-row">
         <button class="btn btn-sub btn-music set-toggle" aria-label="" data-i18n-attr="aria-label:common.musicToggle"></button>
         <button class="btn btn-sub btn-sound set-toggle" aria-label="" data-i18n-attr="aria-label:common.soundToggle"></button>
@@ -1067,6 +1086,7 @@ body.wv-on { background: #1e1418; }
         <button id="btn-testevo" class="btn btn-sub hidden"></button>
         <button id="btn-testintro" class="btn btn-sub hidden"></button>
         <button id="btn-reset" class="btn btn-sub btn-reset" data-i18n="settings.reset"></button>
+      </div>
       </div>
     </section>
 
@@ -1311,9 +1331,9 @@ body.wv-on { background: #1e1418; }
     'echo.miss': "門縫裡傳來一句話",
     'echo.noise': "「你們回去以後……這裡又會好安靜。」",
     'echo.bread': "麵包店 ‧ 填對金色角標那格或隔壁一格，麵包出爐補 5 點血。",
-    'echo.time': "鐘樓 ‧ 每親手填對 6 格，怪物停 2 秒。",
+    'echo.time': "鐘樓 ‧ 每親手填對 6 格，鐘響把怪物往後推。",
     'echo.heal': "麵包出爐 ＋5",
-    'echo.stop': "鐘響 ‧ 停 2 秒",
+    'echo.stop': "鐘響 ‧ 擊退",
     'echo.diary': "同行手記　{n}／7",
     'echo.progress': "帶我同行，親手填對 {n} 格就能讀手記。",
     'echo.new': "圖鑑多了一篇同行手記！",
@@ -1350,7 +1370,7 @@ body.wv-on { background: #1e1418; }
     'spirit.kingCine.3': '不夠……還不夠吵……要更吵、更吵才行！',
     'spirit.kingCine.4': '他跑掉了……你還好嗎？',
     'spirit.kingCine.6': '他好像在找什麼東西。先回小鎮，等我們更強，再追上去！',
-    'spirit.guide.1': '回來啦！獲得了亂碼碎片，這些是從亂碼怪身上掉下來的。',
+    'spirit.guide.1': '回來啦！打倒亂碼怪掉的碎片剛好夠，點麵包店把它修好吧。',
     'spirit.guide.2': '快看麵包店。少了麵團，老闆揉了一早上的空氣。',
     'spirit.guide.3': '碎片剛好夠！點一下麵包店，把它修好吧。',
     'spirit.guide.4': '店修好了，麵團也回家了！每修好一間，你也會變強一點。',
@@ -1370,7 +1390,7 @@ body.wv-on { background: #1e1418; }
     'spirit.join.dun.3': '出門。看看別的門。',
     'spirit.join.dun.4': '也幫你擋怪。我很穩。',
     'spirit.join.dun.5': '石頭加入。他是一顆石頭。',
-    'spirit.peek.first.1': '咦？{shop}裡，好像有誰在看我們。',
+    'spirit.peek.first.1': '咦？{shop}裡好像有誰在看我們。多蒐集碎片，說不定能找到他！',
     'spirit.peek.first.2': '蒐集碎片，或許有天可以找到他！',
     'spirit.peek.again': '{shop}裡也有動靜！蒐集碎片，或許有天可以找到他喔。',
     'spirit.charLock': '？？？',
@@ -1442,13 +1462,14 @@ body.wv-on { background: #1e1418; }
     // ----- 三間店 -----
     'shop.narr.bakery': '門口飄出麵包香。走近一看，招牌上寫著：404。',
     'shop.narr.clock': '鐘樓響了一下。過了一會兒，又把剛才那一下倒著響回去。',
+    'shop.narr.tools': '櫥窗裡的扳手自己轉了半圈，又假裝什麼事都沒發生。',
     'shop.bakery.name': '麵包店',
     'shop.bakery.qname': '幫忙烤好第一爐麵包',
     'shop.bakery.fix': '血量上限 +20',
     'shop.bakery.qfix': '血量上限再 +20（共 +40）',
     'shop.clock.name': '鐘錶店',
     'shop.clock.qname': '替停擺的鐘重新上發條',
-    'shop.clock.fix': '每換一張新題目，怪物停 2 秒',
+    'shop.clock.fix': '整列修復少填 1 格就充滿',
     'shop.clock.qfix': '血掉到 30% 以下時，時間變慢 5 秒（每局一次）',
     'shop.tools.name': '工具店',
     'shop.tools.qname': '把散落的零件放回原位',
@@ -1487,7 +1508,7 @@ body.wv-on { background: #1e1418; }
     'who.more': '看明細',
     'who.stat.hp': '血量上限',
     'who.stat.reroll': '升級重抽',
-    'who.stat.boardStop': '換題目怪物停',
+    'who.stat.boardStop': '整列修復少填',
     'who.stat.slow': '低血量時間變慢',
     'who.stat.speed': '怪物速度',
     'who.stat.shard': '碎片加成',
@@ -1517,6 +1538,7 @@ body.wv-on { background: #1e1418; }
     // ----- 單位 -----
     'unit.times': ' 次',
     'unit.seconds': ' 秒',
+    'unit.cells': ' 格',
 
     // ----- 出發：選角色與難度 -----
     'go.title': '走進裂縫',
@@ -1551,13 +1573,13 @@ body.wv-on { background: #1e1418; }
     'diff.hard.text': '碎片 ×1.5',
 
     // ----- 跟班 -----
-    'follower.m1.name': '小史萊姆',
-    'follower.m2.name': '小蝙蝠',
-    'follower.m3.name': '小方塊',
-    'follower.m4.name': '小亂碼王',
-    'follower.m5.name': '小罐頭',
-    'follower.m6.name': '小鐵罐',
-    'follower.m7.name': '小守衛',
+    'follower.m1.name': '黏黏麵團',
+    'follower.m2.name': '鐘樓小蝠',
+    'follower.m3.name': '方方',
+    'follower.m4.name': '瞌睡王',
+    'follower.m5.name': '小罐罐',
+    'follower.m6.name': '鐵罐隊長',
+    'follower.m7.name': '方塊爺爺',
     'follower.rest': '跟班回去休息了',
     'follower.joined': '{name}跟上來了！',
 
@@ -1778,7 +1800,7 @@ body.wv-on { background: #1e1418; }
     'dex.pal': '可以帶「{name}」當跟班（只是陪你，沒有加成）',
     'dex.rest': '休息',
     'dex.take': '帶上',
-    'dex.unknown': '在裂縫裡打倒他，就能把它帶回來',
+    'dex.unknown': '在裂縫裡打倒他，就能帶他回家',
     'dex.title': '小東西名冊',
     'dex.back': '回主畫面',
 
@@ -1896,9 +1918,9 @@ body.wv-on { background: #1e1418; }
     'echo.miss': "A voice behind the door",
     'echo.noise': "“When you leave, it gets so quiet here…”",
     'echo.bread': "Bakery · Solve the gold corner cell or its neighbor for 5 HP.",
-    'echo.time': "Clock tower · Every 6 manual solves pause monsters for 2 seconds.",
+    'echo.time': "Clock tower · Every 6 manual solves, a chime pushes monsters back.",
     'echo.heal': "Fresh bread +5",
-    'echo.stop': "Chime · 2s pause",
+    'echo.stop': "Chime · Knockback",
     'echo.diary': "Field notes  {n}/7",
     'echo.progress': "Solve {n} more cells with me to read my note.",
     'echo.new': "New field note in the collection!",
@@ -1955,7 +1977,7 @@ body.wv-on { background: #1e1418; }
     'spirit.join.dun.3': 'Go out. See other doors.',
     'spirit.join.dun.4': 'Also block monsters for you. I\'m steady.',
     'spirit.join.dun.5': 'Rocky joined. He is a rock.',
-    'spirit.peek.first.1': 'Huh? Someone in the {shop} seems to be watching us.',
+    'spirit.peek.first.1': 'Huh? Someone in the {shop} seems to be watching us. Collect more shards and maybe we can find them!',
     'spirit.peek.first.2': 'Collect shards. Maybe one day we can find them!',
     'spirit.peek.again': 'Something\'s moving in the {shop} too! Collect shards. Maybe one day we can find them.',
     'spirit.charLock': '???',
@@ -2027,13 +2049,14 @@ body.wv-on { background: #1e1418; }
     // ----- Shops -----
     'shop.narr.bakery': 'The smell of bread drifts out the door. Up close, the sign says: 404.',
     'shop.narr.clock': 'The clock tower chimed once. A moment later, it played that chime back in reverse.',
+    'shop.narr.tools': 'A wrench in the window turned half a circle on its own, then pretended nothing happened.',
     'shop.bakery.name': 'Bakery',
     'shop.bakery.qname': 'Bake the first batch',
     'shop.bakery.fix': 'Max HP +20',
     'shop.bakery.qfix': 'Max HP +20 more (+40 total)',
     'shop.clock.name': 'Clock Shop',
     'shop.clock.qname': 'Wind up the stopped clocks',
-    'shop.clock.fix': 'Monsters freeze 2 sec on every new board',
+    'shop.clock.fix': 'Row Repair fills up 1 cell sooner',
     'shop.clock.qfix': 'Below 30% HP, time slows for 5 sec (once per run)',
     'shop.tools.name': 'Tool Shop',
     'shop.tools.qname': 'Put the scattered parts back',
@@ -2072,7 +2095,7 @@ body.wv-on { background: #1e1418; }
     'who.more': 'Details',
     'who.stat.hp': 'Max HP',
     'who.stat.reroll': 'Rerolls',
-    'who.stat.boardStop': 'Board freeze',
+    'who.stat.boardStop': 'Row Repair sooner',
     'who.stat.slow': 'Low-HP slow',
     'who.stat.speed': 'Monster speed',
     'who.stat.shard': 'Shard bonus',
@@ -2102,6 +2125,7 @@ body.wv-on { background: #1e1418; }
     // ----- Units -----
     'unit.times': '',
     'unit.seconds': 's',
+    'unit.cells': '',
 
     // ----- Head out: character & difficulty -----
     'go.title': 'Into the Rift',
@@ -2136,13 +2160,13 @@ body.wv-on { background: #1e1418; }
     'diff.hard.text': 'Shards ×1.5',
 
     // ----- Followers -----
-    'follower.m1.name': 'Mini Slime',
-    'follower.m2.name': 'Mini Bat',
-    'follower.m3.name': 'Mini Block',
-    'follower.m4.name': 'Mini King',
-    'follower.m5.name': 'Mini Can',
-    'follower.m6.name': 'Mini Tin',
-    'follower.m7.name': 'Mini Guard',
+    'follower.m1.name': 'Doughy',
+    'follower.m2.name': 'Belfry',
+    'follower.m3.name': 'Blocky',
+    'follower.m4.name': 'King Snooze',
+    'follower.m5.name': 'Canny',
+    'follower.m6.name': 'Captain Can',
+    'follower.m7.name': 'Grandpa Block',
     'follower.rest': 'Your follower went home to rest',
     'follower.joined': '{name} is following you!',
 
@@ -4756,8 +4780,8 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
       const n = !tut && S.want9 ? 9 : 6;
       if (n === 9) S.want9 = false;
       const p = root.Sudoku.generate(n, { givens: n === 9 ? D.givens9 : givens });
-      if (S.n) {   // 開局第一張不算；換新題目：9×9 停 3 秒、鐘錶店修好停 2 秒，兩個取大的、不相加
-        const stop = Math.max(n === 9 && S.n === 6 ? CFG.big9Breath : 0, B.boardStop || 0);
+      if (S.n) {   // 開局第一張不算；換成 9×9 停 3 秒（12/13 煦恩：鐘錶店不再換題停怪）
+        const stop = n === 9 && S.n === 6 ? CFG.big9Breath : 0;
         if (n === 9 && S.n === 6) { banner(T('wave.banner.to9', { stop }), '#7fe9ff'); snd('phase'); }
         else if (stop > 0) pop(T('wave.pop.timeStop', { stop }), W / 2, 12, '#7fe9ff');
         S.breath = Math.max(S.breath || 0, stop);
@@ -4810,7 +4834,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
           S.loaf=-1; S.hp=Math.min(S.maxHp,S.hp+5); changed('top'); snd('coin'); pop(T('echo.heal'),W/2,18,'#ffd274');
         }
         if(opts.visit==='time' && S.written%6===0){
-          S.breath=Math.max(S.breath||0,2); snd('phase'); pop(T('echo.stop'),W/2,18,'#83ebff');
+          alive().forEach(m=>shove(m,CFG.knock*1.5)); snd('phase'); pop(T('echo.stop'),W/2,18,'#83ebff');   // 12/13 煦恩：鐘響擊退，不停畫面
         }
       }
       if (!auto) S.charge = Math.min(ultNeed(), S.charge + 1);
@@ -4850,7 +4874,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
     }
 
     // ===== 大招：整列修復（選著那列；沒選或已滿，挑空格最多的列） =====
-    const ultNeed = () => Math.max(3, CFG.ultNeed - (S.passives.charge || 0));
+    const ultNeed = () => Math.max(3, CFG.ultNeed - (S.passives.charge || 0) - (tut ? 0 : B.boardStop || 0));   // boardStop：鐘錶店少填 1 格
     function useUlt() {
       if (blocked() || S.lock || S.ulting) return false;
       if (!freeUlt && S.charge < ultNeed()) { fx('toast', T('wave.toast.ultNotReady', { have: S.charge, need: ultNeed() })); return false; }
@@ -5456,7 +5480,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
   ];
   const BOSS = 3;               // MONSTERS 裡魔王的編號（迷宮守門怪借用它的三段變身）
   const STARTER = { scan: 2, bomb: 0, freeze: 0, heal: 0 }; // 舊存檔的道具庫存，留著不用
-  const BONUS = { hp: 20, qhp: 20, boardStop: 2, slowT: 5, battery: 10, clock: 0.03, net: 0.05, hunter: 0.08 };
+  const BONUS = { hp: 20, qhp: 20, boardStop: 1, slowT: 5, battery: 10, clock: 0.03, net: 0.05, hunter: 0.08 };
 
   // ===== 居民（11/24 小鎮改版；11/25 改綁店）：打倒過的怪物、對應的店也好了，才住進小鎮，隻數直接從 game.dex 打倒次數算，不另存 =====
   const RES_STEP = 100, RES_MAX = 12;           // 店條件達成後：第 1 隻首殺就有，之後每多打倒 100 隻同種再多 1 隻，每種最多 12 隻
@@ -5627,7 +5651,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
     return {
       hp: (R[0] ? BONUS.hp : 0) + (Q[0] ? BONUS.qhp : 0) + BONUS.battery * benchLv(g, 'battery'),   // 血量上限
       reroll: benchLv(g, 'dice'),                                                                    // 升級重抽次數（只剩工作台幸運骰）
-      boardStop: R[1] ? BONUS.boardStop : 0,                                                         // 鐘錶店：每換新題目怪物停幾秒
+      boardStop: R[1] ? BONUS.boardStop : 0,                                                         // 鐘錶店：整列修復少填幾格（12/13 煦恩：不要停住畫面）
       slowOnce: !!Q[1], slowT: Q[1] ? BONUS.slowT : 0,                                               // 鐘錶店任務：血 ≤30% 時間變慢（每局一次）
       rarePool: !!R[2],                 // 稀有被動混進一般升級
       startUnlock: !!Q[2],              // 開局先選一次解鎖列／行／宮
@@ -8617,7 +8641,7 @@ function lighting(g,game,k){
   'use strict';
   const BAKERY = { x: 24, y: 134, z: 1.75, spot: [[22, 138, 25, 29]] }, BENCH = { x: 72, y: 138, z: 1.9, spot: [[81, 144, 13, 15]] };
   // show：這句講的時候畫面看哪裡；want：等玩家點
-  const STEPS = [{ res: true }, BAKERY, Object.assign({ want: 'shop' }, BAKERY), { pause: true }, BAKERY, Object.assign({ want: 'bench' }, BENCH), BENCH, { go: true }];
+  const STEPS = [Object.assign({ want: 'shop', res: true }, BAKERY), { pause: true }];   // 12/13 煦恩：太長，縮成一句；工作台改成碎片夠時亮驚嘆號
   function create(o) {
     let i = o.from || 0, t = 0, up = 0, ph = 'say', say = 0;
     const cam = root.OpenScene.camera();
@@ -8799,7 +8823,7 @@ function lighting(g,game,k){
       ],
     },
     // 店修好、有資格解鎖新角色（12/1 煦恩核准，劇本 D2）：第一次兩句，之後一句
-    peek: { first: shop => [T('spirit.peek.first.1', { shop }), T('spirit.peek.first.2')], again: shop => [T('spirit.peek.again', { shop })] },
+    peek: { first: shop => [T('spirit.peek.first.1', { shop })], again: shop => [T('spirit.peek.again', { shop })] },
     charLock: T('spirit.charLock'),
     partnerName: { 0: T('char.bao.name'), 1: T('char.lei.name'), 2: T('char.dun.name') },
     // 店還沒全修好時打倒亂碼之王（12/1 煦恩）：從裂縫跑出來、發現好暗、逃回去，只演一次
@@ -8833,7 +8857,7 @@ function lighting(g,game,k){
       passer: { name: T('npc.passer.name'), any: [T('npc.passer.any.1')], happy: [T('npc.passer.happy.1'), T('npc.passer.happy.2')] },
     },
     // D4：壞店的旁白（點店的紙卡上）、貓、跟班
-    shopNarr: { 0: T('shop.narr.bakery'), 1: T('shop.narr.clock') },
+    shopNarr: { 0: T('shop.narr.bakery'), 1: T('shop.narr.clock'), 2: T('shop.narr.tools') },
     cat: [{ who: 'cat', text: T('npc.cat.say') }, { who: 'narr', text: T('npc.cat.narr') }],
     follower: T('npc.follower.say'),
     pokes: [
@@ -10783,7 +10807,7 @@ function drawSpells(){
   // 【測試階段暫時開關，2026-11-17 煦恩要求】跳過開場、取名字、新手教學，直接進主畫面。正式版要改回 false。
   const SKIP_ONBOARD = false;
   // 【測試工具，2026-12-02 煦恩要求】設定裡先打開「無限整列修復」和各段過場的重看鈕（開場、教學照正常走）。正式上架前改成 false
-  const TEST_TOOLS = false;   // 12/4 煦恩：其他測試工具都關掉、從頭測一遍（只留下面的 KEEP_ULT）。12/2 上架準備：關掉（開場、教學照走，不送碎片、不顯示測試按鈕）。要回到測試模式改成 true
+  const TEST_TOOLS = true;   // 12/13 煦恩：試玩版設定裡的測試捷徑全開。12/4 煦恩：其他測試工具都關掉、從頭測一遍（只留下面的 KEEP_ULT）。12/2 上架準備：關掉（開場、教學照走，不送碎片、不顯示測試按鈕）。要回到測試模式改成 true
   // 按過「從頭開始」的例外（lmtown.echoTrial.testOpen）：要真的從開場玩一遍，中途關掉重開也照走到哪接回；設定有「跳過開場與教學」。
   const testOpen = on => { try { if (on === undefined) return localStorage.getItem('lmtown.echoTrial.testOpen') === '1'; if (on) localStorage.setItem('lmtown.echoTrial.testOpen', '1'); else localStorage.removeItem('lmtown.echoTrial.testOpen'); } catch (err) { /* 沒關係 */ } return false; };
   function skipOnboard() {
@@ -10804,7 +10828,7 @@ function drawSpells(){
   // 測試：跳過開場動畫（12/3 煦恩要求；預設開，教學照走；正式版跟 TEST_TOOLS 一起關）
   function testNoIntro() {
     if (!SKIP_ONBOARD && !TEST_TOOLS) return false;
-    try { return localStorage.getItem('lmtown.echoTrial.testNoIntro') !== '0'; } catch (err) { return true; }
+    try { return localStorage.getItem('lmtown.echoTrial.testNoIntro') === '1'; } catch (err) { return false; }   // 12/13：預設關，照常播開場
   }
   // 12/4 煦恩：測試期間打開遊戲（或從頭開始）就直接跳過開場動畫和教學，進小鎮就能玩；設定裡同一顆測試鈕關掉就照常播
   function testSkipAll() {
@@ -11818,12 +11842,12 @@ function drawSpells(){
     clearTimeout(maybePeek.t);
     if (hm.king || Spirit.busy() || sheetOpen() || Intro.isOpen() || hm.zoomAt || resPlaying || Town.newResidents(game).length || kingWait() || toastBusy()) { maybePeek.t = setTimeout(maybePeek, 400); return; }
     const id = nextPeek(), i = SHOP_CHAR.indexOf(id), seen = game.story.peek || {}, P = Spirit.LINES.peek, shop = Town.SHOPS[i].name;
-    const lines = [{who:'narr',text:T('echo.hint'+i)}, {who:'narr',text:T('echo.echo'+i)}];
+    const lines = [{who:'narr',text:T('echo.hint'+i)+T('echo.echo'+i)}];   // 12/13 煦恩：縮短，旁白併成一句
     const last=Town.allRepaired(game) && !game.story.echoLast && !game.story.ending;
-    if(last){
-      lines.push({who:'narr',text:T('echo.last')},{who:'dandan',text:T('echo.invite')});
-    }
     lines.push(...(Object.keys(seen).length ? P.again(shop) : P.first(shop)).map(text => ({who:'dandan',text})));
+    if(last){
+      lines.push({who:'narr',text:T('echo.last')},{who:'dandan',text:T('echo.invite')});   // 先講店裡動靜，再提示挑戰門
+    }
     startUnlock('peek', id, lines, () => { if(last) game.story.echoLast=true; game.story.peek = Object.assign({}, seen, { [i]: true }); save(); goGlow(); maybePeek(); });
   }
   function startUnlock(kind, id, lines, done) {
@@ -11905,7 +11929,7 @@ function drawSpells(){
     const L = Spirit.LINES.guide;
     $('#screen-start').classList.add('hud-off');
     hm.king = GuideScene.create({
-      calm: () => calm(), from: game.repaired[0] ? 4 : 0,
+      calm: () => calm(), from: game.repaired[0] ? 1 : 0,
       onSay: (n, s) => { kingSay(L.map((text, k) => ({ who: 'dandan', text, want: s.want })), n); $('#screen-start').classList.toggle('guide-res', !!s.res); $('#screen-start').classList.toggle('guide-go', !!s.go); },
       onHide: () => { $('#king-say').classList.add('hidden'); $('#screen-start').classList.remove('guide-res'); },
       ready: () => game.repaired[0] && !Spirit.busy() && !resPlaying && nowT() - (sfx.fixAt[0] || 0) > 2.2,
@@ -12020,10 +12044,10 @@ function drawSpells(){
   function go() { if (game.tut < 2) enterRift(() => startTutorial()); else sheetGo(); }
   // 工作台：永久升級
   function sheetBench() {
-    openSheet(`<h3>${T('bench.title')}</h3>${Town.BENCH.map(b => { const lv = Town.benchLv(game, b.id), c = Town.benchCost(game, b.id);
-      return `<div class="bn"><span><b>${b.name}</b> Lv ${lv}/${b.costs.length}<br>${b.text}</span>${c ? `<button class="px main" type="button" data-b="${b.id}" aria-label="${T('bench.upgradeLabel', { name: b.name, cost: c })}">${shardImg()}${c}</button>` : `<b>${T('bench.max')}</b>`}</div>`; }).join('')}`, b => {
+    openSheet(`<h3>${T('bench.title')}</h3><p class="narr">${T('spirit.guide.6')}</p>${Town.BENCH.map(b => { const lv = Town.benchLv(game, b.id), c = Town.benchCost(game, b.id), pay = Town.benchCanPay(game, b.id);
+      return `<div class="bn"><span><b>${b.name}</b> Lv ${lv}/${b.costs.length}<br>${b.text}${c && !pay ? `<br><small class="short">${T('common.short', { n: c - Town.shards(game) })}</small>` : ''}</span>${c ? `<button class="px main${pay ? '' : ' poor'}" type="button" data-b="${b.id}" aria-label="${T('bench.upgradeLabel', { name: b.name, cost: c })}">${shardImg()}${c}</button>` : `<b>${T('bench.max')}</b>`}</div>`; }).join('')}`, b => {
       const r = Town.upgradeBench(game, b.dataset.b);
-      if (!r.ok) { toast(r.reason === 'shards' ? POOR : T('common.notNow')); return; }
+      if (!r.ok) { toast(r.reason === 'shards' ? POOR : T('common.notNow'), 1800, true); return; }
       Sound.play('coin');
       const d = Town.BENCH.find(x => x.id === b.dataset.b);
       renderTown(); sheetBench(); toast(T('bench.upgraded', { name: d.name, lv: r.level, text: d.text }), 2000);
@@ -12073,7 +12097,7 @@ function drawSpells(){
   function mazeStats() {
     const B = Town.runBonus(game);
     return [
-      ['hp', Wave.CFG.hp + B.hp, '', Wave.CFG.hp], ['reroll', B.reroll, T('unit.times'), 0], ['boardStop', B.boardStop, T('unit.seconds'), 0], ['slow', B.slowOnce ? B.slowT : 0, T('unit.seconds'), 0], ['speed', Math.round((1 - B.speed) * 100), '%', 0],
+      ['hp', Wave.CFG.hp + B.hp, '', Wave.CFG.hp], ['reroll', B.reroll, T('unit.times'), 0], ['boardStop', B.boardStop, T('unit.cells'), 0], ['slow', B.slowOnce ? B.slowT : 0, T('unit.seconds'), 0], ['speed', Math.round((1 - B.speed) * 100), '%', 0],
       ['shard', Math.round(B.shardMul * 100), '%', 0], ['elite', Math.round(B.eliteDmg * 100), '%', 0], ['rare', B.rarePool ? 1 : 0, '', 0],
     ].map(([id, v, unit, base]) => ({ name: T('who.stat.' + id), unit: id === 'rare' ? '' : unit, on: v > base,
       val: id === 'rare' ? (v ? T('who.rare.yes') : T('who.rare.no')) : id === 'speed' ? (v ? '−' + v : '0') : String(v),
@@ -12087,7 +12111,7 @@ function drawSpells(){
     return [
       { name: T('who.stat.hp'), unit: '', rows: [[T('stats.base'), Wave.CFG.hp, ''], row(Town.SHOPS[0].name, R[0] ? TB.hp : 0, T('stats.tag.town')), row(T('stats.shopQuest', { shop: Town.SHOPS[0].name }), Q[0] ? TB.qhp : 0, T('stats.tag.town')), row(T('bench.battery.name'), TB.battery * lv('battery'), T('stats.tag.bench'))] },
       { name: T('who.stat.reroll'), unit: T('unit.times'), rows: [row(T('bench.dice.name'), lv('dice'), T('stats.tag.bench'))] },
-      { name: T('who.stat.boardStop'), unit: T('unit.seconds'), rows: [row(Town.SHOPS[1].name, R[1] ? TB.boardStop : 0, T('stats.tag.town'))] },
+      { name: T('who.stat.boardStop'), unit: T('unit.cells'), rows: [row(Town.SHOPS[1].name, R[1] ? TB.boardStop : 0, T('stats.tag.town'))] },
       { name: T('who.stat.slow'), unit: T('unit.seconds'), note: T('stats.slow.note'), rows: [row(T('stats.shopQuest', { shop: Town.SHOPS[1].name }), Q[1] ? TB.slowT : 0, T('stats.tag.town'))] },
       { name: T('stats.speed'), unit: '%', rows: [row(T('bench.clock.name'), Math.round(TB.clock * 100 * lv('clock')), T('stats.tag.bench'))] },
       { name: T('stats.shard'), unit: '%', rows: [row(T('bench.net.name'), Math.round(TB.net * 100 * lv('net')), T('stats.tag.bench'))] },
