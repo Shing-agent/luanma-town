@@ -989,6 +989,14 @@ body.wv-on { background: #1e1418; }
 .wv-cell.given{color:#ffcf80}.wv-cell.peer{background:#433038}.wv-cell.same{background:#584037}
 .wv-cell.selected{outline:2px solid #ffe49b;background:#744327;box-shadow:inset 0 0 12px #e5963238}
 .wv-cell.selected:after{content:"";position:absolute;inset:2px;pointer-events:none;background:linear-gradient(90deg,#fff1ae 8px,transparent 8px calc(100% - 8px),#fff1ae calc(100% - 8px)) top/100% 4px no-repeat,linear-gradient(90deg,#fff1ae 8px,transparent 8px calc(100% - 8px),#fff1ae calc(100% - 8px)) bottom/100% 4px no-repeat}
+.echo-paths{display:flex;gap:8px;align-items:stretch}
+#home-sheet .echo-paths button{flex:1;width:auto;margin:0}
+#home-sheet .echo-gate{color:#ffe5a1;background:#473052;display:flex;align-items:center;justify-content:center;gap:9px}
+.echo-door{background:radial-gradient(ellipse at 50% 100%,#ad6c57,#48304d 53%,#23192c);padding:27px 0 12px;text-align:center;box-shadow:inset 0 0 0 3px #402335}
+.echo-door i,.echo-gate i{display:inline-block;width:14px;height:19px;background:linear-gradient(90deg,#482437 40%,#ffda80 40% 55%,#261c30 55%);box-shadow:0 -3px #d08c62,-3px 0 #90504a,3px 0 #90504a,0 2px #ffda80;position:relative}
+.echo-door i{transform:scale(2.5);margin:12px 0 17px}
+.wv-cell.loaf{background-image:linear-gradient(135deg,#ffd274 0 13%,#ac572c 13% 17%,transparent 17%)!important}
+.dex-card .echo-note{border-left:3px solid #dda263;padding:4px 8px;color:#ffe1a7;font-size:13px;line-height:1.5}
 .wv-cell.wrong{color:#ff6a5a;background:#4a1a22}
 #wv-ult{margin-top:12px;border:2px solid #130f18;background:#382940;color:#fff2d8;box-shadow:inset 0 1px #725064,0 3px #100b16}
 #wv-ult.ready{color:#291a26;text-shadow:none}
@@ -1202,14 +1210,14 @@ body.wv-on { background: #1e1418; }
   // 12/4 第 3 步：玩家在設定選過就用那個；沒選過看手機語言，中文（含簡體，等簡中版做好再分）用繁中，其他用英文
   const LANGS = ['zh-Hant', 'en'];
   const pickLang = () => {
-    try { const s = root.localStorage && root.localStorage.getItem('lmtown.copperTrial.lang'); if (LANGS.includes(s)) return s; } catch (e) { /* 沒關係 */ }
+    try { const s = root.localStorage && root.localStorage.getItem('lmtown.echoTrial.lang'); if (LANGS.includes(s)) return s; } catch (e) { /* 沒關係 */ }
     const nav = root.navigator && (root.navigator.languages || [root.navigator.language]);
     if (!nav || !nav[0]) return BASE;
     return /^zh/i.test(nav[0]) ? 'zh-Hant' : 'en';
   };
   const I18N = { lang: pickLang(), LANGS };
   // 換語言：記下來後重新整理（多數字在載入時就取好了）
-  I18N.set = function (lang) { try { root.localStorage.setItem('lmtown.copperTrial.lang', lang); } catch (e) { /* 沒關係 */ } root.location.reload(); };
+  I18N.set = function (lang) { try { root.localStorage.setItem('lmtown.echoTrial.lang', lang); } catch (e) { /* 沒關係 */ } root.location.reload(); };
   I18N.next = () => LANGS[(LANGS.indexOf(I18N.lang) + 1) % LANGS.length];
   if (root.document && root.document.documentElement) root.document.documentElement.lang = I18N.lang;
 
@@ -1270,6 +1278,52 @@ body.wv-on { background: #1e1418; }
     // ----- 彈彈與劇情台詞 -----
     'spirit.open.1': '嗶嗶！天空有狀況！',
     'spirit.open.2': '小東西們全變成亂碼怪，被吸進裂縫了！少了他們，店都開不了！',
+    'echo.bao3': '等一下，你們什麼時候一起吃過早餐？',
+    'echo.lei3': '門口只剩下一小撮電光。果然是二。',
+    'echo.hint0': "麵包一出爐，角落那台舊電腦就亮了。螢幕上只有三個字。",
+    'echo.hint1': "小蝠敲了六下鐘，收起翅膀。第七聲，從舊電腦裡傳來。",
+    'echo.hint2': "老闆敲了兩下扳手。舊電腦也敲了兩下。",
+    'echo.echo0': "「……好香啊。」",
+    'echo.echo1': "「……再敲一次好嗎？」",
+    'echo.echo2': "老闆把扳手藏到背後。「換你先。」",
+    'echo.last': "螢幕閃了一下。還有 1 位居民沒回家。",
+    'echo.invite': "出發的時候，去挑戰門那邊看看吧！",
+    'echo.bao': "老樣子，邊邊烤焦的那塊給你。",
+    'echo.bao2': "……我好像真的都挑那塊。",
+    'echo.lei': "我數到三就跑喔！一、二……",
+    'echo.lei2': "你每次都在二就跑了。……咦？",
+    'echo.dun': "左邊。",
+    'echo.dun2': "知道，右邊交給我。",
+    'echo.old': "彈彈翻了翻紀錄。第一次組隊。又看了他們一眼。",
+    'echo.gate': "挑戰門",
+    'echo.first': "門後有人在敲。敲兩下，停一下。",
+    'echo.p0': "「不准走！我還聽得見你們！」",
+    'echo.p1': "「……你又來了？」",
+    'echo.p2': "「今天也會待一下嗎？」",
+    'echo.p3': "「鐘樓那個……小蝙蝠，今天還好嗎？」",
+    'echo.p4': "「那個……外面現在還熱鬧嗎？」",
+    'echo.left': "剩下 {n}% 的亂碼",
+    'echo.enter': "推開門",
+    'echo.fight': "進門修復",
+    'echo.again': "再去敲門",
+    'echo.won': "門開了",
+    'echo.bonus': "「我聽見了。有人在叫我回家。」　＋50 碎片",
+    'echo.miss': "門縫裡傳來一句話",
+    'echo.noise': "「你們回去以後……這裡又會好安靜。」",
+    'echo.bread': "麵包店 ‧ 填對金色角標那格或隔壁一格，麵包出爐補 5 點血。",
+    'echo.time': "鐘樓 ‧ 每親手填對 6 格，怪物停 2 秒。",
+    'echo.heal': "麵包出爐 ＋5",
+    'echo.stop': "鐘響 ‧ 停 2 秒",
+    'echo.diary': "同行手記　{n}／7",
+    'echo.progress': "帶我同行，親手填對 {n} 格就能讀手記。",
+    'echo.new': "圖鑑多了一篇同行手記！",
+    'echo.m1': "今天他把麵團捏成四個人。火花說少了一個平底鍋，菲克斯說那是盾牌。兩個人都沒問另外兩個是誰。",
+    'echo.m2': "小蝠睡過頭，少敲了一聲。有人從很遠的地方替他補上。他決定明天也睡過頭。",
+    'echo.m3': "方方在舊工具箱找到四個凹槽。菲克斯把手上的工具放進去，喀。剛剛好。",
+    'echo.m4': "他把枕頭搬到鐘樓下。小蝠嚇了一跳。「這裡很吵耶！」他已經睡著了。",
+    'echo.m5': "小罐罐說他會保守秘密。問他怎麼保證，他指了指頭頂。還沒開封。",
+    'echo.m6': "隊長每晚點名都多點一個。問他在等誰，他說名單背面還有個名字，糊掉了。",
+    'echo.m7': "「你走路還是一樣，先跨左腳。」爺爺笑了。菲克斯低頭看了看。接下來三步都走得怪怪的。",
     'spirit.open.3': '你就是傳說中的修復師吧！壞掉的東西就交給你修了！',
     'spirit.open.4': '我是彈彈，原本住在這台電腦裡。你按『關閉』，我就再開一次的那種。',
     'spirit.open.5': '剛剛那個噴嚏，把我連視窗一起震出來了。連叉叉都震不見了！',
@@ -1809,6 +1863,52 @@ body.wv-on { background: #1e1418; }
     // ----- Poppy and story lines -----
     'spirit.open.1': 'Beep beep! Something\'s wrong with the sky!',
     'spirit.open.2': 'The critters all turned into Glitchies and got sucked into the rift! Without them, none of the shops can open!',
+    'echo.bao3': 'Wait. When did you two have breakfast together?',
+    'echo.lei3': 'Only a spark remained in the doorway. Two, sure enough.',
+    'echo.hint0': "As the bread came out of the oven, the old computer lit up.",
+    'echo.hint1': "Six chimes. The bat folded his wings. A seventh came from the old computer.",
+    'echo.hint2': "The mechanic tapped twice with a wrench. The old computer tapped twice back.",
+    'echo.echo0': "“Smells good…”",
+    'echo.echo1': "“Could you ring it again?”",
+    'echo.echo2': "He hid the wrench behind his back. “Your turn.”",
+    'echo.last': "The screen flickers. One neighbor is still missing.",
+    'echo.invite': "Look for the gate when we head out!",
+    'echo.bao': "As usual, you get the burnt corner.",
+    'echo.bao2': "…I do always pick that one.",
+    'echo.lei': "On three! One, two…",
+    'echo.lei2': "You always run on two. …Wait, how did I know?",
+    'echo.dun': "Left.",
+    'echo.dun2': "I know. I’ve got the right.",
+    'echo.old': "Pop checked the log. First time teaming up. He looked at them again.",
+    'echo.gate': "Echo Gate",
+    'echo.first': "Two knocks from the other side. A pause.",
+    'echo.p0': "“Don’t go! I can still hear you!”",
+    'echo.p1': "“…You came back?”",
+    'echo.p2': "“Will you stay a while today?”",
+    'echo.p3': "“How’s the little bat in the clock tower?”",
+    'echo.p4': "“Is it still lively out there?”",
+    'echo.left': "{n}% of the static remains",
+    'echo.enter': "Open the gate",
+    'echo.fight': "Go inside",
+    'echo.again': "Knock again",
+    'echo.won': "The gate opens",
+    'echo.bonus': "“Someone’s calling me home.”  +50 shards",
+    'echo.miss': "A voice behind the door",
+    'echo.noise': "“When you leave, it gets so quiet here…”",
+    'echo.bread': "Bakery · Solve the gold corner cell or its neighbor for 5 HP.",
+    'echo.time': "Clock tower · Every 6 manual solves pause monsters for 2 seconds.",
+    'echo.heal': "Fresh bread +5",
+    'echo.stop': "Chime · 2s pause",
+    'echo.diary': "Field notes  {n}/7",
+    'echo.progress': "Solve {n} more cells with me to read my note.",
+    'echo.new': "New field note in the collection!",
+    'echo.m1': "Four dough figures. Toasty said one needed a pan. Fix said it was a shield. Neither asked who the other two were.",
+    'echo.m2': "He slept through a chime. Someone far away filled in. Tomorrow he’ll sleep in again.",
+    'echo.m3': "Four slots in an old toolbox. Fix put his tool in one. Click. A perfect fit.",
+    'echo.m4': "He put his pillow under the bell. “It’s loud here!” said the bat. He was asleep already.",
+    'echo.m5': "Can he keep a secret? He pointed at his lid. Still sealed.",
+    'echo.m6': "Every night the captain calls one extra name. There’s a smudge on the back of the roll.",
+    'echo.m7': "“Still leading with your left foot.” Fix looked down. The next three steps felt very strange.",
     'spirit.open.3': 'You must be the legendary Fixer! Anything broken, it\'s all yours!',
     'spirit.open.4': 'I\'m Poppy. I used to live in this computer. You know, the kind that pops right back up when you hit "Close".',
     'spirit.open.5': 'That sneeze just now shook me out, window and all. It even shook off my little X button!',
@@ -4665,6 +4765,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
       S.n = n; S.br = p.br; S.bc = p.bc; S.sol = p.solution; S.given = p.puzzle.map(v => v > 0);
       S.val = p.puzzle.slice(); S.notes = S.val.map(() => new Set()); S.done = new Set(); S.sel = -1;
       S.sp = n === 9 ? placeSpecials() : {};
+      S.loaf = n===6 && opts.visit==='bread' ? S.given.findIndex((v,i)=>!v && i>=n) : -1;
       changed('board');
     }
     // 9×9 特殊格（12/2 煦恩）：碎片格＝填對 +1 亂碼碎片；炸彈格＝填對順便補好上下左右的空格；黃金格＝這格攻擊 ×3
@@ -4703,6 +4804,15 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
       S.val[i] = v; S.notes[i].clear();
       units(i).forEach(u => u.cells.forEach(j => S.notes[j].delete(v)));
       S.combo++; S.fills++;
+      if(!auto){
+        S.written=(S.written||0)+1;
+        if(S.loaf>=0 && Math.abs(i%S.n-S.loaf%S.n)+Math.abs(Math.floor(i/S.n)-Math.floor(S.loaf/S.n))<=1){
+          S.loaf=-1; S.hp=Math.min(S.maxHp,S.hp+5); changed('top'); snd('coin'); pop(T('echo.heal'),W/2,18,'#ffd274');
+        }
+        if(opts.visit==='time' && S.written%6===0){
+          S.breath=Math.max(S.breath||0,2); snd('phase'); pop(T('echo.stop'),W/2,18,'#83ebff');
+        }
+      }
       if (!auto) S.charge = Math.min(ultNeed(), S.charge + 1);
       if (S.charge >= ultNeed()) tutOnce('ult');   // 教學（12/2 煦恩）：第一次充滿，彈彈教整列修復
       changed('board'); changed('ult');
@@ -4778,6 +4888,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
         fx('kill', m);
         if (m.boss || rng() < CFG.heartChance) S.hearts.push({ x: m.x, y: mY(m), big: !!m.boss, t: 0 });   // 關主、大 BOSS 必掉大愛心
         if (m.boss) onBossDown(m);
+        if(opts.door && m.k.big){ end(false); return; }
         if (tut && S.tutStage === 1 && !m.boss) { S.tutKills++; if (S.tutKills >= CFG.tutBossKills && !S.tutBoss) spawnTutBoss(); }
         changed('top'); gainXp(m.k.xp);
         if (S.t - S.killSnd > 0.09) { S.killSnd = S.t; later(0.05, () => snd('hitSmall')); }
@@ -5126,7 +5237,11 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
           S.spawnIn = Math.max(CFG.spawnMin, CFG.spawnStart * Math.pow(CFG.spawnDecay, w - 1));
         }
       }
-      if (!tut && S.t >= CFG.bossEvery * (S.bossN + 1)) spawnBoss();
+      if(S.gateScale && S.t>=3){
+        spawn('big',0,undefined,S.gateScale / Math.pow(1+CFG.hpGrow,waveOf(S.t)-1));
+        S.gateScale=0; snd('phase'); fx('hype',true); banner(T('wave.banner.kingAppear'),'#ff7676');
+      }
+      if (!tut && !opts.door && S.t >= CFG.bossEvery * (S.bossN + 1)) spawnBoss();
       if (tut && !S.tutSeen.monster && S.mons.some(m => m.hp > 0 && m.x < W - 6)) tutOnce('monster');
       S.chests.forEach(c => { c.t += dt; });
       if (S.chests.some(c => c.t >= c.dur)) { S.chests = S.chests.filter(c => c.t < c.dur); S.pendingChest++; openChest(); }
@@ -5212,7 +5327,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
     function end(quit) {
       if (S.over && S.res) return S.res;
       S.over = true;
-      fx('hype', false); snd('lose');
+      fx('hype', false); snd(opts.door && S.bigKills ? 'coin':'lose');
       S.res = result(); S.res.quit = !!quit;
       fx('end', S.res);
       return S.res;
@@ -5227,7 +5342,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
     return {
       S, CFG, D, speedMul, givens, opts,
       fill, wrong, useUlt, step, take, reroll, canReroll, chestTake, openLevelUp, openChest, options, chestOptions,
-      front, alive, ultNeed, xpNeed: need, waveOf, sname, sdesc, end, result, spawn, spawnBoss, kingCineEnd, gainXp, newBoard, hit,
+      front, alive, ultNeed, xpNeed: need, waveOf, sname, sdesc, end, result, spawn, spawnBoss, startKingCine, kingCineEnd, gainXp, newBoard, hit,
       // 測試、除錯網址用
       give(id, lv) { const n = lv === undefined ? 1 : lv; const o = SKILLS[id] ? S.skills : PASSIVES[id] ? S.passives : RARE[id] ? S.rare : null; if (o) { if (n) o[id] = RARE[id] ? true : n; else delete o[id]; } },
       evolve(id) { if (EVO[id]) { S.evo[id] = true; S.skills[id] = SKILL_MAX; } },
@@ -5317,6 +5432,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
 
   root.Wave = {
     CFG, W, H, GROUND, HERO_X, CONTACT_X, DIFF, DIFF_IDS, HARD_NEED, KINDS, TRIG, TRIG_SHORT, SKILLS, PASSIVES, EVO, RARE, MAXLV, SKILL_MAX, UNLOCK_TXT, UNLOCKS, SHARD,
+    visit(g){return g.repaired[1] && (!g.repaired[0] || (g.wave.visits||0)%2) ? 'time': g.repaired[0]?'bread':'';},
     pick, xpNeed, waveOf, is9Wave, survivedOf, create, shardsOf, newWaveSave, normalize, hardUnlocked, settle, snapshot, convertOld, bonusOf, CHARS, CHAR_IDS, charOwned, charOpen, charCanPay, unlockChar,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -5673,7 +5789,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
 // iPhone 側邊的靜音開關打開時，網頁音效會被一起靜音。
 (function (root) {
   'use strict';
-  const KEY = 'lmtown.copperTrial.sound';
+  const KEY = 'lmtown.echoTrial.sound';
   let ctx = null, master = null, musicGain = null;
   let on = true;
   try { on = root.localStorage.getItem(KEY) !== 'off'; } catch (e) { /* 不能存就預設開 */ }
@@ -5799,7 +5915,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
   // 每首 16 小節（128 格八分音符，一小節 8 格）：A 段 1–8 小節、B 段 9–16 小節。
   // 格式：{ bpm, wave, drums, chords: [16 個和弦名], lead: [128 格，'-' 是休止], arp, loop }
   // 低音和琶音由 chords 自動推；drums：beat（戰鬥）、heavy（精英）、soft（小鎮、休息）。
-  const MKEY = 'lmtown.copperTrial.music';
+  const MKEY = 'lmtown.echoTrial.music';
   let musicOn = true;
   try { musicOn = root.localStorage.getItem(MKEY) !== 'off'; } catch (e) { /* 預設開 */ }
 
@@ -6163,7 +6279,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
 // 瀏覽器不給存（隱私模式、內嵌頁面）時不會出錯，只是關掉就不見。
 (function (root) {
   'use strict';
-  const KEY = 'lmtown.copperTrial.save.v1';
+  const KEY = 'lmtown.echoTrial.save.v1';
 
   function store() {
     try { return root.localStorage; } catch (e) { return null; }
@@ -7560,7 +7676,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
   function close() {
     cancelAnimationFrame(raf);
     $('#intro').classList.add('hidden');
-    try { localStorage.setItem('lmtown.copperTrial.introSeen', '1'); } catch (e) { /* 瀏覽器不給存就算了 */ }
+    try { localStorage.setItem('lmtown.echoTrial.introSeen', '1'); } catch (e) { /* 瀏覽器不給存就算了 */ }
     if (onDone) onDone();
   }
 
@@ -7579,7 +7695,7 @@ const candidates = (run, exclude) => PLUGINS.filter(p => lv(run, p.id) < MAXLV &
     raf = requestAnimationFrame(loop);
   }
 
-  function seen() { try { return localStorage.getItem('lmtown.copperTrial.introSeen') === '1'; } catch (e) { return false; } }
+  function seen() { try { return localStorage.getItem('lmtown.echoTrial.introSeen') === '1'; } catch (e) { return false; } }
   function isOpen() { return !$('#intro').classList.contains('hidden'); }
 
   function init() {
@@ -8658,12 +8774,18 @@ function lighting(g,game,k){
         { who: 'dandan', text: T('spirit.join.bao.2') },
         { who: 'bao', text: T('spirit.join.bao.3') },
         { who: 'dandan', text: T('spirit.join.bao.4') },
+        { who: 'bao', text: T('echo.bao') },
+        { who: 'xiu', text: T('echo.bao2') },
+        { who: 'dandan', text: T('echo.bao3') },
       ],
       1: [
         { who: 'lei', text: T('spirit.join.lei.1') },
         { who: 'dandan', text: T('spirit.join.lei.2') },
         { who: 'lei', text: T('spirit.join.lei.3') },
         { who: 'dandan', text: T('spirit.join.lei.4') },
+        { who: 'lei', text: T('echo.lei') },
+        { who: 'xiu', text: T('echo.lei2') },
+        { who: 'narr', text: T('echo.lei3') },
       ],
       2: [
         { who: 'dun', text: T('spirit.join.dun.1') },
@@ -8671,6 +8793,9 @@ function lighting(g,game,k){
         { who: 'dun', text: T('spirit.join.dun.3') },
         { who: 'dun', text: T('spirit.join.dun.4') },
         { who: 'dandan', text: T('spirit.join.dun.5') },
+        { who: 'dun', text: T('echo.dun') },
+        { who: 'xiu', text: T('echo.dun2') },
+        { who: 'narr', text: T('echo.old') },
       ],
     },
     // 店修好、有資格解鎖新角色（12/1 煦恩核准，劇本 D2）：第一次兩句，之後一句
@@ -10153,6 +10278,7 @@ function drawSpells(){
         if ((r + 1) % S.br === 0 && r < n - 1) cls.push('bb');
         if (col === n - 1) cls.push('last-c'); if (r === n - 1) cls.push('last-r');
         if (S.given[i]) cls.push('given');
+        if(i===S.loaf) cls.push('loaf');
         if (S.sp && S.sp[i]) cls.push('sp-' + S.sp[i]);   // 9×9 特殊格（12/2）
         const ok = S.val[i] === S.sol[i];
         if (sel >= 0 && i !== sel && (r === sr || col === sc || (Math.floor(r / S.br) === Math.floor(sr / S.br) && Math.floor(col / S.bc) === Math.floor(sc / S.bc)))) cls.push('peer');
@@ -10192,9 +10318,9 @@ function drawSpells(){
       $('wv-xpbar').style.width = Math.min(100, S.xp / E.xpNeed(S.lv) * 100) + '%';
     }
     function renderTime() {
-      const t = kc ? kc.show : S.t;   // 劇情殺演出中計時停在第 30 波
+      const t = kc ? Math.max(0,kc.show) : S.t;   // 劇情殺演出中計時停在第 30 波
       $('wv-timer').innerHTML = T('wave.hud.timer', { time: Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') }) + '<small>' + T('wave.hud.board', { n: S.boards + 1 }) + '</small>';
-      $('wv-wavetip').textContent = S.tut ? T('wave.hud.tutWave', { n: Wave.waveOf(t) }) : T('wave.hud.wave', { n: Wave.waveOf(t) });
+      $('wv-wavetip').textContent = runOpts.door ? T('echo.gate') : S.tut ? T('wave.hud.tutWave', { n: Wave.waveOf(t) }) : T('wave.hud.wave', { n: Wave.waveOf(t) });
     }
     function renderBoss() {
       const el = $('wv-bossbar'), b = S && S.mons.find(m => m.boss && m.hp > 0);
@@ -10301,18 +10427,34 @@ function drawSpells(){
       if (S.tut) return;
       if (runOpts && runOpts.kingDemo) { setTimeout(() => exit('home'), 1200); return; }   // 重看劇情殺：不結算、不改存檔
       if (res.kingCine) g.wave.kingCine = true;   // 劇情殺看過了：之後到第 30 波就能跟亂碼之王打
-      const sum = Wave.settle(g, res);
+      const door=!!runOpts.door, win=door && !!res.bigKills;
+      let diary=false;
+      if(folId && S.written){
+        const notes=g.wave.notes||(g.wave.notes={}), before=notes[folId]||0;
+        notes[folId]=Math.min(6,before+S.written);
+        diary=before<6 && notes[folId]===6;
+      }
+      if(door && !res.kingCine && !win && !res.quit) g.wave.knocks=Math.min(4,(g.wave.knocks||0)+1);
+      const sum = door ? {diff:res.diff,isNew:false,shards:res.kingCine?0:Wave.shardsOf(res,res.diff)+(win?50:0),best:{wave:0,t:0}} : Wave.settle(g,res);
+      if(door){g.maze.shards+=sum.shards;g.wave.live=null;}
+      const again=$('wv-res-again');
+      if(!again.dataset.normal) again.dataset.normal=again.textContent;
+      again.textContent=door?T('echo.again'):again.dataset.normal;
+      again.style.display=win || g.story.kingWait?'none':'';
       ctx.save();
       const c = res.count;
       const top = Object.entries(res.dmg).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, d]) => (SKILLS[k] ? E.sname(k) : T('wave.result.ultSrc')) + ' ' + d).join(T('common.sep'));
       $('wv-res-title').textContent = res.kingCine ? T('wave.result.kingHit') : sum.isNew ? T('wave.result.newBest') : res.quit ? T('wave.result.quit') : T('wave.result.rest');
       const note = [res.kingCine && sum.isNew ? T('wave.result.noteBest') : '', sum.newHard ? T('wave.result.noteHard') : '', root.Town && root.Town.residentTotal(g) > resBefore ? T('wave.result.noteHome') : ''].filter(Boolean).join('　');
-      $('wv-res-note').textContent = note; $('wv-res-note').classList.toggle('hidden', !note);
+      if(door && !res.quit) $('wv-res-title').textContent=T(win?'echo.won':'echo.miss');
+      const msg=[door ? (win?T('echo.bonus'):res.kingCine?T('echo.noise'):res.quit?'':T('echo.p'+g.wave.knocks)+' '+T('echo.left',{n:100-20*g.wave.knocks})):note,diary?T('echo.new'):''].filter(Boolean).join('　');
+      $('wv-res-note').textContent=msg; $('wv-res-note').classList.toggle('hidden', !msg);
+      $('wv-res-stats').style.display=res.kingCine?'none':'';
       $('wv-res-stats').innerHTML = [
         [T('wave.stat.char'), charName(res.char || 'xiu')], [T('wave.stat.shards'), '+' + sum.shards, 'shard'], [T('wave.stat.time'), fmtT(res.t)], [T('wave.stat.wave'), T('wave.hud.wave', { n: res.wave })], [T('wave.stat.kills'), res.kills], [T('wave.stat.bosses'), res.bossKills + T('common.slash') + res.bigKills], [T('wave.stat.level'), 'Lv ' + res.lv],
         [T('wave.stat.boards'), T('wave.stat.boardsN', { n: res.boards })], [T('wave.stat.lines'), c.row + T('common.slash') + c.col + T('common.slash') + c.box], [T('wave.stat.ult'), T('wave.stat.ultN', { n: c.ult })], [T('wave.stat.wrong'), c.wrong], [T('wave.stat.top'), top || '—'],
         [T('wave.stat.best', { diff: Wave.DIFF[sum.diff].name }), T('wave.stat.bestV', { time: fmtT(sum.best.t), wave: sum.best.wave })],
-      ].map(([a, b, cls]) => `<span>${a}</span><span${cls ? ` class="${cls}"` : ''}>${esc(b)}</span>`).join('');
+      ].filter((_,i)=>!door || ![3,12].includes(i)).map(([a, b, cls]) => `<span>${a}</span><span${cls ? ` class="${cls}"` : ''}>${esc(b)}</span>`).join('');
       setTimeout(() => { if (ended && E && E.S === S) { $('wv-result').classList.add('show'); } }, res.quit ? 100 : 700);
     }
     function onTutDone() {
@@ -10333,7 +10475,7 @@ function drawSpells(){
 
     // ===== 開一局 =====
     let lastSnapWave = 0, hooksNow = null;
-    function snap() { if (!S || S.tut || S.over) return; const g = ctx.game(); g.wave.live = Wave.snapshot(S); ctx.save(); }
+    function snap() { if (!S || S.tut || S.over || runOpts.door) return; const g = ctx.game(); g.wave.live = Wave.snapshot(S); ctx.save(); }
     // ===== 第 30 波：亂碼之王劇情殺（12/2 煦恩核准；樣本/第三批菁英怪與劇情殺模擬.html） =====
     // 規則那邊已清場、停住；這裡用自己的時鐘 kc.t 演：對話框開著時停住，S.t 跟著走（動畫用），演完還原再結束這局
     const KC = { quiet: 1.0, drop: 1.5, land: 2.05, talk1: 2.7, fight: 2.8, stomp1: 4.6, stomp2: 5.5, jump: 6.2, slam: 6.8, talk2: 7.9, turn: 8.0, run: 8.3, talk3: 9.6, end: 10.4 };
@@ -10448,7 +10590,7 @@ function drawSpells(){
           if (m.k.big && ctx.kingFirst && ctx.kingFirst()) { m.goHome = true; flees.push({ m, t0: S.t, x: m.x }); }   // 亂碼之王第一次被打倒：還是壞掉的樣子逃走，變回原樣留到主畫面演
           else if (m.k.dex && root.ResArt) { m.goHome = true; backs.push({ m, t0: S.t, x: m.x }); while (backs.length > BACK.max) backs.shift(); }
           const g = ctx.game(); if (m.k.dex && !(S && S.tut && g.tut >= 2)) g.dex[m.k.dex] = (g.dex[m.k.dex] || 0) + 1;
-          if (m.k.big && root.Town.kingBeaten) root.Town.kingBeaten(g);   // 回主畫面要演哪一段
+          if (m.k.big && root.Town.kingBeaten) { root.Town.kingBeaten(g); g.wave.kingCine=true; }   // 回主畫面要演哪一段
         },
         bossDown: () => snap(),
         wave: w => { if (w !== lastSnapWave) { lastSnapWave = w; snap(); } },
@@ -10475,17 +10617,22 @@ function drawSpells(){
       const bonus = o.tut ? {} : Wave.bonusOf(root.Town ? root.Town.runBonus(g) : {});
       const char = o.tut ? 'xiu' : (Wave.charOwned(g, o.char) ? o.char : g.wave.char);
       runOpts = Object.assign({}, o, { char });
-      E = Wave.create({ diff: o.tut ? 'normal' : (o.diff || g.wave.diff), bonus, char, tut: !!o.tut, freeUlt: !!(ctx.freeUlt && ctx.freeUlt()), kingCine: !o.tut && !g.wave.kingCine,   /* 12/2 晚煦恩回報：測試存檔早就打倒過亂碼之王，第 30 波沒播劇情殺；正式玩家第 30 波前遇不到牠，所以只看「播過沒」 */ hooks: (hooksNow = hooks()) });
+      E = Wave.create({ diff: o.tut ? 'normal' : (o.diff || g.wave.diff), bonus, char, tut: !!o.tut, freeUlt: !!(ctx.freeUlt && ctx.freeUlt()), door: !!o.door, visit:o.tut||o.door||o.kingDemo?'':Wave.visit(g), kingCine: false,   /* 12/2 晚煦恩回報：測試存檔早就打倒過亂碼之王，第 30 波沒播劇情殺；正式玩家第 30 波前遇不到牠，所以只看「播過沒」 */ hooks: (hooksNow = hooks()) });
       S = E.S;
       if (!o.tut && !o.kingDemo && ctx.testEvo && ctx.testEvo()) Object.keys(Wave.EVO).forEach(k => E.evolve(k));   // （測試）開局就有六個進化技能
       if (o.kingDemo) { E.setTime(Wave.CFG.bossEvery * 6 - 0.3); E.opts.kingCine = true; S.queue = []; S.freePick = 0; }   // （測試）重看第 30 波劇情殺：直接跳到第 30 波尾，不存進度
-      if (!S.tut && !o.kingDemo) { g.wave.live = Wave.snapshot(S); ctx.save(); }
+      if (!o.tut && !o.kingDemo && !o.door && E.opts.visit) g.wave.visits=(g.wave.visits||0)+1;
+      if (!o.tut && !o.kingDemo && !o.door) { g.wave.live = Wave.snapshot(S); ctx.save(); }
       $('wv-pause').style.display = S.tut ? 'none' : '';   // 教學中沒有暫停鈕（12/2 煦恩）
       document.body.classList.add('wv-on');
       ctx.show('screen-wave');
       renderPad(); renderTop(); renderSkills(); renderUlt(); renderBoss(); renderBoard(); renderTime();
       fitBoard(); setTimeout(fitBoard, 50);
       hype(false);
+      if(o.door){
+        if(!g.wave.kingCine) E.startKingCine();
+        else S.gateScale=Math.pow(1+Wave.CFG.hpGrow,19)*Math.max(.2,1-.2*(g.wave.knocks||0));
+      }
       return E;
     }
 
@@ -10516,7 +10663,7 @@ function drawSpells(){
     $('wv-quit').addEventListener('click', () => { if (!E || ended) return; $('wv-paused').classList.remove('show'); S.paused = false; if (S.tut) { exit('home'); return; } E.end(true); });
     $('wv-reroll').addEventListener('click', () => { if (E && !busy()) E.reroll(); });
     $('wv-res-town').addEventListener('click', () => { snd('tap'); exit('town'); });
-    $('wv-res-again').addEventListener('click', () => { snd('tap'); const o = runOpts; hideLayers(); start({ diff: o && o.diff, char: o && o.char }); });
+    $('wv-res-again').addEventListener('click', () => { snd('tap'); const o = runOpts; hideLayers(); start({ door:!!(o&&o.door), diff: o && o.diff, char: o && o.char }); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && E && !ended && !S.over && !S.paused && !S.choosing) setPaused(true); });
     document.addEventListener('keydown', e => {
       if (!E || ended || !active() || busy() || cine || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -10637,12 +10784,12 @@ function drawSpells(){
   const SKIP_ONBOARD = false;
   // 【測試工具，2026-12-02 煦恩要求】設定裡先打開「無限整列修復」和各段過場的重看鈕（開場、教學照正常走）。正式上架前改成 false
   const TEST_TOOLS = false;   // 12/4 煦恩：其他測試工具都關掉、從頭測一遍（只留下面的 KEEP_ULT）。12/2 上架準備：關掉（開場、教學照走，不送碎片、不顯示測試按鈕）。要回到測試模式改成 true
-  // 按過「從頭開始」的例外（lmtown.copperTrial.testOpen）：要真的從開場玩一遍，中途關掉重開也照走到哪接回；設定有「跳過開場與教學」。
-  const testOpen = on => { try { if (on === undefined) return localStorage.getItem('lmtown.copperTrial.testOpen') === '1'; if (on) localStorage.setItem('lmtown.copperTrial.testOpen', '1'); else localStorage.removeItem('lmtown.copperTrial.testOpen'); } catch (err) { /* 沒關係 */ } return false; };
+  // 按過「從頭開始」的例外（lmtown.echoTrial.testOpen）：要真的從開場玩一遍，中途關掉重開也照走到哪接回；設定有「跳過開場與教學」。
+  const testOpen = on => { try { if (on === undefined) return localStorage.getItem('lmtown.echoTrial.testOpen') === '1'; if (on) localStorage.setItem('lmtown.echoTrial.testOpen', '1'); else localStorage.removeItem('lmtown.echoTrial.testOpen'); } catch (err) { /* 沒關係 */ } return false; };
   function skipOnboard() {
     if (game.tut < 2) game.tut = 2;
     if (!game.maze.unlocked) game.maze.unlocked = true;
-    try { localStorage.setItem('lmtown.copperTrial.introSeen', '1'); } catch (err) { /* 沒關係 */ }
+    try { localStorage.setItem('lmtown.echoTrial.introSeen', '1'); } catch (err) { /* 沒關係 */ }
     Object.assign(game.spirit, { opened: true, tourDone: true, ultTour: true, mazeIntro: true, riftIntro: true });
     Town.normalizeStory(game);
     testOpen(false);
@@ -10657,7 +10804,7 @@ function drawSpells(){
   // 測試：跳過開場動畫（12/3 煦恩要求；預設開，教學照走；正式版跟 TEST_TOOLS 一起關）
   function testNoIntro() {
     if (!SKIP_ONBOARD && !TEST_TOOLS) return false;
-    try { return localStorage.getItem('lmtown.copperTrial.testNoIntro') !== '0'; } catch (err) { return true; }
+    try { return localStorage.getItem('lmtown.echoTrial.testNoIntro') !== '0'; } catch (err) { return true; }
   }
   // 12/4 煦恩：測試期間打開遊戲（或從頭開始）就直接跳過開場動畫和教學，進小鎮就能玩；設定裡同一顆測試鈕關掉就照常播
   function testSkipAll() {
@@ -10667,13 +10814,13 @@ function drawSpells(){
   }
   function testEvoOn() {
     if (!SKIP_ONBOARD && !TEST_TOOLS) return false;
-    try { return localStorage.getItem('lmtown.copperTrial.testEvo') === '1'; } catch (err) { return false; }
+    try { return localStorage.getItem('lmtown.echoTrial.testEvo') === '1'; } catch (err) { return false; }
   }
   const KEEP_ULT = true;   // 12/4 煦恩：測試工具只留「無限整列修復」（設定裡可以關）。正式上架改成 false
   function testUltOn() {
     if (DEBUG) return /[?&]freeult\b/.test(location.search);
     if (!SKIP_ONBOARD && !TEST_TOOLS && !KEEP_ULT) return false;
-    try { return localStorage.getItem('lmtown.copperTrial.testUlt') === '1'; } catch (err) { return false; }
+    try { return localStorage.getItem('lmtown.echoTrial.testUlt') === '1'; } catch (err) { return false; }
   }
   // 【測試階段，2026-11-25 煦恩要求】每次打開遊戲（和從頭開始）亂碼碎片補滿到 100，方便測修店。正式版跟 SKIP_ONBOARD 一起關掉。
   function testGift() {
@@ -11671,7 +11818,13 @@ function drawSpells(){
     clearTimeout(maybePeek.t);
     if (hm.king || Spirit.busy() || sheetOpen() || Intro.isOpen() || hm.zoomAt || resPlaying || Town.newResidents(game).length || kingWait() || toastBusy()) { maybePeek.t = setTimeout(maybePeek, 400); return; }
     const id = nextPeek(), i = SHOP_CHAR.indexOf(id), seen = game.story.peek || {}, P = Spirit.LINES.peek, shop = Town.SHOPS[i].name;
-    startUnlock('peek', id, (Object.keys(seen).length ? P.again(shop) : P.first(shop)).map(text => ({ who: 'dandan', text })), () => { game.story.peek = Object.assign({}, seen, { [i]: true }); save(); goGlow(); maybePeek(); });
+    const lines = [{who:'narr',text:T('echo.hint'+i)}, {who:'narr',text:T('echo.echo'+i)}];
+    const last=Town.allRepaired(game) && !game.story.echoLast && !game.story.ending;
+    if(last){
+      lines.push({who:'narr',text:T('echo.last')},{who:'dandan',text:T('echo.invite')});
+    }
+    lines.push(...(Object.keys(seen).length ? P.again(shop) : P.first(shop)).map(text => ({who:'dandan',text})));
+    startUnlock('peek', id, lines, () => { if(last) game.story.echoLast=true; game.story.peek = Object.assign({}, seen, { [i]: true }); save(); goGlow(); maybePeek(); });
   }
   function startUnlock(kind, id, lines, done) {
     closeSheet(); $('#toast').classList.add('hidden'); $('#screen-start').classList.add('hud-off');
@@ -11803,6 +11956,7 @@ function drawSpells(){
   function sheetShop(i) {
     const st = Town.shopStatus(game, i), sh = Town.SHOPS[i], c = Town.cost(game, i);
     openSheet(`<h3>${sh.name}${st === 'broken' ? T('shop.closed') : ''}</h3>` +
+      (st==='broken'?'':`<p class="narr">${T('echo.hint'+i)}${T('echo.echo'+i)}</p>`)+
       (st === 'broken' ? `${Spirit.LINES.shopNarr[i] ? `<p class="narr">${Spirit.LINES.shopNarr[i]}</p>` : ''}<p>${T('shop.afterRepair', { fix: sh.fix })}</p>` : st === 'open' ? `<p>${T('shop.active', { fix: sh.fix })}</p><p>${T('shop.questReward', { fix: sh.qfix })}</p>` : `<p>${T('shop.restored')}</p><p>${T('shop.activeBoth', { fix: sh.fix, qfix: sh.qfix })}</p>`) +
       (c ? `<button class="px main" type="button" data-buy>${st === 'broken' ? T('shop.repairBtn') : sh.qname} ${shardImg()}${c}</button>${Town.canPay(game, i) ? '' : `<p class="short">${T('common.short', { n: c - Town.shards(game) })}</p>`}` : ''), () => {
       const r = st === 'broken' ? Town.repair(game, i) : Town.doQuest(game, i);
@@ -11822,6 +11976,7 @@ function drawSpells(){
       (game.follower ? `<p>${T('who.follower', { name: Hero.FOLLOWERS[game.follower].name })}</p>` : '') + `<button class="px" type="button" data-more>${T('who.more')}</button>`, b => { if ('more' in b.dataset) openStatsPop(); });
   }
   // 出發：先選誰、選難度，再走進裂縫
+  function doorOpen() { return Town.allRepaired(game) && !game.story.ending && !game.story.kingWait; }
   function sheetGo(ask) {
     $('#screen-start').classList.remove('guide-go');
     Wave.normalize(game);
@@ -11832,7 +11987,10 @@ function drawSpells(){
       ${ask ? `<p class="note">${T('go.mystery', { shop: Town.SHOPS[Wave.CHARS[ask].shop].name })}</p><button class="px main" type="button" data-u="${ask}">${T('go.unlock')} ${shardImg()}${Wave.CHARS[ask].cost}</button>${Wave.charCanPay(game, ask) ? '' : `<p class="short">${T('common.short', { n: Wave.CHARS[ask].cost - Town.shards(game) })}</p>`}` : `<p class="note">${c.good}${c.bad ? `；${c.bad}` : ''}</p>`}
       <p>${T('go.diff')}</p><div class="opts t">${Wave.DIFF_IDS.map(id => `<button class="px ${id === diff ? 'on' : ''}" type="button" aria-pressed="${id === diff}" data-d="${id}">${id === 'hard' && !hardOk ? Icons.img('lock') : ''}${Wave.DIFF[id].name}</button>`).join('')}</div>
       <p class="note">${Wave.DIFF[diff].text || T('go.diffDefault')}${best ? T('go.best', { wave: best.wave }) : ''}</p>
-      <button class="px main wide" type="button" data-s>${T('go.start')}</button>`, b => {
+      <div class="echo-paths">
+      ${doorOpen()?'<button class="px echo-gate" type="button" data-gate><i></i>'+T('echo.gate')+'</button>':''}
+      <button class="px main wide" type="button" data-s>${T('go.start')}</button></div>
+      ${game.repaired[0]||game.repaired[1]?'<p class="note">'+T('echo.'+Wave.visit(game))+'</p>':''}`, b => {
       const d = b.dataset;
       if (d.c) {
         if (Wave.charOpen(game, d.c)) { sheetGo(d.c); return; }
@@ -11842,6 +12000,14 @@ function drawSpells(){
         if (d.d === 'hard' && !hardOk) { toast(T('go.hardLocked', { n: Wave.HARD_NEED }), 2400); return; }
         game.wave.diff = d.d; save(); sheetGo();
       } else if (d.u) joinChar(d.u);
+      else if ('gate' in d && doorOpen()) {
+        const met=game.wave.kingCine, stage=Math.min(4,game.wave.knocks||0);
+        openSheet(`<h3>${T('echo.gate')}</h3><div class="echo-door"><i></i></div>
+          <p>${T(met?'echo.p'+stage:'echo.first')}</p>
+          <p class="note">${met?T('echo.left',{n:100-20*stage}):T('echo.last')}</p>
+          <button class="px main wide" data-knock>${T(met?'echo.fight':'echo.enter')}</button>`,
+          b=>{if ('knock' in b.dataset && doorOpen()) enterRift(()=>waveUI.start({door:true,diff,char:charId()}));});
+      }
       else if ('s' in d) enterRift(() => waveUI.start({ diff, char: charId() }));
     });
   }
@@ -12156,7 +12322,8 @@ function drawSpells(){
     list.innerHTML = '';
     // 11/25 綁店：known＝打倒過而且店條件達成（回家了）；wait＝打倒過但店還壞著（灰色剪影＋？？？，11/29 不解釋）
     const got = MONSTERS.filter(m => Town.residents(game, m.id) > 0).length, waitN = MONSTERS.filter(m => Town.resWaiting(game, m.id)).length;
-    $('#dex-count').textContent = T('dex.count', { total: Town.residentTotal(game), got, all: MONSTERS.length }) + (waitN ? T('dex.waiting', { n: waitN }) : '');
+    const pages=game.wave.notes||{};
+    $('#dex-count').textContent = T('echo.diary',{n:MONSTERS.filter(m=>pages[m.id]>=6).length})+'　'+T('dex.count', { total: Town.residentTotal(game), got, all: MONSTERS.length }) + (waitN ? T('dex.waiting', { n: waitN }) : '');
     MONSTERS.forEach(m => {
       const known = Town.residents(game, m.id) > 0, wait = Town.resWaiting(game, m.id), n = Town.residents(game, m.id), k = game.dex[m.id] || 0;
       const card = document.createElement('div');
@@ -12174,6 +12341,7 @@ function drawSpells(){
            <p class="dex-from">${T('dex.from', { name: m.name })}</p>
            <p class="dex-quote">${m.quote}</p>
            <p class="dex-story">${m.story}</p>
+           <p class="echo-note">${pages[m.id]>=6?T('echo.'+m.id):T('echo.progress',{n:6-(pages[m.id]||0)})}</p>
            <p class="dex-pal">${T('dex.pal', { name: Hero.FOLLOWERS[m.id].name })}</p>
            <button class="btn sbtn pal-btn${game.follower === m.id ? ' on' : ''}" data-follow="${m.id}">${game.follower === m.id ? T('dex.rest') : T('dex.take')}</button>`
         : wait
@@ -12249,21 +12417,21 @@ function drawSpells(){
   function renderTestUlt() { $('#btn-testult').classList.toggle('hidden', !SKIP_ONBOARD && !TEST_TOOLS && !KEEP_ULT); $('#btn-testult').textContent = `（測試）無限整列修復：${testUltOn() ? '開' : '關'}`; }
   $('#btn-testult').addEventListener('click', () => {
     Sound.play('tap');
-    try { localStorage.setItem('lmtown.copperTrial.testUlt', testUltOn() ? '0' : '1'); } catch (err) { /* 沒關係 */ }
+    try { localStorage.setItem('lmtown.echoTrial.testUlt', testUltOn() ? '0' : '1'); } catch (err) { /* 沒關係 */ }
     renderTestUlt(); toast('下一局開始生效');
   });
   renderTestUlt();
   function renderTestEvo() { $('#btn-testevo').classList.toggle('hidden', !SKIP_ONBOARD && !TEST_TOOLS); $('#btn-testevo').textContent = `（測試）開局就有六個進化技能：${testEvoOn() ? '開' : '關'}`; }
   $('#btn-testevo').addEventListener('click', () => {
     Sound.play('tap');
-    try { localStorage.setItem('lmtown.copperTrial.testEvo', testEvoOn() ? '0' : '1'); } catch (err) { /* 沒關係 */ }
+    try { localStorage.setItem('lmtown.echoTrial.testEvo', testEvoOn() ? '0' : '1'); } catch (err) { /* 沒關係 */ }
     renderTestEvo(); toast('下一局開始生效');
   });
   renderTestEvo();
   function renderTestIntro() { $('#btn-testintro').classList.toggle('hidden', !SKIP_ONBOARD && !TEST_TOOLS); $('#btn-testintro').textContent = `（測試）跳過開場動畫與教學：${testNoIntro() ? '開' : '關'}`; }
   $('#btn-testintro').addEventListener('click', () => {
     Sound.play('tap');
-    try { localStorage.setItem('lmtown.copperTrial.testNoIntro', testNoIntro() ? '0' : '1'); } catch (err) { /* 沒關係 */ }
+    try { localStorage.setItem('lmtown.echoTrial.testNoIntro', testNoIntro() ? '0' : '1'); } catch (err) { /* 沒關係 */ }
     renderTestIntro(); toast(testNoIntro() ? '之後打開、從頭開始都直接進小鎮' : '開場動畫和教學照常播');
   });
   renderTestIntro();
@@ -12299,7 +12467,7 @@ function drawSpells(){
     }
     clearTimeout(b.t); b.classList.remove('armed'); b.textContent = T('settings.reset');
     if (USE_SAVE) Save.clear();
-    try { localStorage.removeItem('lmtown.copperTrial.introSeen'); } catch (err) { /* 沒關係 */ }
+    try { localStorage.removeItem('lmtown.echoTrial.introSeen'); } catch (err) { /* 沒關係 */ }
     game = Town.freshGame();
     ensureName(); sfx.fixAt = []; sfx.questAt = []; sfx.appearAt = {}; sfx.arriveAt = {}; sfx.hide = {};
     if (SKIP_ONBOARD) testOpen(true);
@@ -12309,7 +12477,7 @@ function drawSpells(){
     show('screen-start');
     toast(T('settings.reset.done'));
     if (testSkipAll()) return;
-    if (testNoIntro()) { try { localStorage.setItem('lmtown.copperTrial.introSeen', '1'); } catch (err) { /* 沒關係 */ } afterIntro(); } else Intro.play(afterIntro);
+    if (testNoIntro()) { try { localStorage.setItem('lmtown.echoTrial.introSeen', '1'); } catch (err) { /* 沒關係 */ } afterIntro(); } else Intro.play(afterIntro);
   });
   const isDebug = DEBUG;
   if (isDebug) {
@@ -12323,7 +12491,7 @@ function drawSpells(){
     $('#title-screen').classList.add('hidden');
     if (!isDebug) testSkipAll();
     homeEnter();
-    if (!isDebug && !Intro.seen() && testNoIntro()) { try { localStorage.setItem('lmtown.copperTrial.introSeen', '1'); } catch (err) { /* 沒關係 */ } afterIntro(); }
+    if (!isDebug && !Intro.seen() && testNoIntro()) { try { localStorage.setItem('lmtown.echoTrial.introSeen', '1'); } catch (err) { /* 沒關係 */ } afterIntro(); }
     else if (isDebug ? /[?&]intro\b/.test(location.search) : !Intro.seen()) Intro.play(afterIntro);
   };
   if (isDebug && !/[?&]title\b/.test(location.search)) enterGame();
